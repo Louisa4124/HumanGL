@@ -13,7 +13,7 @@ UpperLeg::UpperLeg(vec3 scv, vec4 clv, e_side side, const Object& mother) :
 {
     // transform is set by mother.transform
     scaleMat   = Matrix::createScale(scv.x, scv.y, scv.z);
-    localModel = Matrix::multiply(transform, scaleMat);
+    localModel = transform * scaleMat;
 };
 
 void UpperLeg::Update(float jumpKneeBend)
@@ -37,7 +37,7 @@ void UpperLeg::Update(float jumpKneeBend)
     mat4 roMat = roX;
 
     // local model
-    localModel = Matrix::multiply(trMat, scaleMat);
+    localModel = trMat * scaleMat;
 
     // joint with mother
     float motherTrXOff;
@@ -48,10 +48,10 @@ void UpperLeg::Update(float jumpKneeBend)
     }
     mat4 motherTrX   = Matrix::createTranslationX(motherTrXOff);
     mat4 motherTrY   = Matrix::createTranslationY(-(mother->scale.y / 2.0));
-    mat4 motherTrMat = Matrix::multiply(motherTrX, motherTrY);
+    mat4 motherTrMat = motherTrX * motherTrY;
 
-    jointed = Matrix::multiply(mother->transform, Matrix::multiply(motherTrMat, roMat));
+    jointed = mother->transform * motherTrMat * roMat;
 
     // model
-    model = Matrix::multiply(jointed, localModel);
+    model = jointed * localModel;
 };

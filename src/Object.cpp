@@ -1,10 +1,8 @@
 #include "Matrix.hpp"
 #include "Object.hpp"
 #include "Vector.hpp"
-#include "internal.hpp"
 #include <GLFW/glfw3.h>
 #include <cstring>
-
 
 Object::Object(void) {};
 Object::~Object(void) {};
@@ -14,17 +12,16 @@ Object::Object(vec3 scv, vec4 cols) : mother(nullptr)
     std::memcpy(&scale, &scv, sizeof(vec3));
     std::memcpy(&color, &cols, sizeof(vec4));
 
-    scaleMat   = Matrix::createScale(scv.x, scv.y, scv.z);
-
+    scaleMat = Matrix::createScale(scv.x, scv.y, scv.z);
 };
 
-Object::Object(vec3 scv, vec4 cols, const Object& mother): mother(&mother)
+Object::Object(vec3 scv, vec4 cols, const Object& mother) : mother(&mother)
 {
     std::memcpy(&scale, &scv, sizeof(vec3));
     std::memcpy(&color, &cols, sizeof(vec4));
 
-    scaleMat   = Matrix::createScale(scv.x, scv.y, scv.z);
+    scaleMat = Matrix::createScale(scv.x, scv.y, scv.z);
 };
 
 // compute the mvp mat4
-mat4 Object::MVP(mat4 pv) { return Matrix::multiply(pv, model); }
+mat4 Object::MVP(mat4 pv) { return pv * model; }

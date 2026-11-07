@@ -15,7 +15,7 @@ LowerLeg::LowerLeg(vec3 scv, vec4 clv, e_side side, const Object& mother) :
 
     // transform is set by mother.transform
     scaleMat   = Matrix::createScale(scale.x, scale.y, scale.z);
-    localModel = Matrix::multiply(transform, scaleMat);
+    localModel = transform * scaleMat;
 };
 
 void LowerLeg::Update(float kneeBend)
@@ -29,13 +29,13 @@ void LowerLeg::Update(float kneeBend)
     mat4 roMat = roX;
 
     // local model
-    localModel = Matrix::multiply(roMat, Matrix::multiply(trMat, scaleMat));
+    localModel = roMat * trMat * scaleMat;
 
     // joint with mother (knee)
     mat4 motherTrMAt = Matrix::createTranslationY(-mother->scale.y);
 
-    jointed = Matrix::multiply(mother->jointed, motherTrMAt);
+    jointed = mother->jointed * motherTrMAt;
 
     // model
-    model = Matrix::multiply(jointed, localModel);
+    model = jointed * localModel;
 };

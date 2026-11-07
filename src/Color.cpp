@@ -1,6 +1,4 @@
 #include "Color.hpp"
-
-#include <algorithm>
 #include <stdexcept>
 
 namespace utils

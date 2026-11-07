@@ -8,17 +8,15 @@ class Object
   protected:
     const Object* mother;
 
+    mat4 localModel;
+    mat4 scaleMat;
+    mat4 model;
 
   public:
-    mat4 localModel;
-
     vec3 scale;
     vec4 color;
-    mat4 transform;
-    mat4 scaleMat;
     mat4 jointed;
-    mat4 model;
-    mat4 mvp;
+    mat4 transform;
 
     Object(void);
     Object(vec3 scv, vec4 colorl);

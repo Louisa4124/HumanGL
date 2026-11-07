@@ -11,9 +11,8 @@ Arm::Arm(vec3 scv, vec4 clv, e_side side, const Object& mother) :
     Object(scv, clv, mother),
     side(side)
 {
-    // transform is set by mother.transform
     scaleMat   = Matrix::createScale(scv.x, scv.y, scv.z);
-    localModel = Matrix::multiply(transform, scaleMat);
+    localModel = transform * scaleMat;
 };
 
 void Arm::Update(void)
@@ -38,7 +37,7 @@ void Arm::Update(void)
     mat4 rMat = (g_state_anim == SIX_SEVENNING) ? rX67 : rX;
 
     // localModel
-    mat4 scaledAndRotated = Matrix::multiply(tMat, scaleMat);
+    mat4 scaledAndRotated = tMat * scaleMat;
 
     // joint with mother
     float motherTrXOff;
@@ -51,11 +50,11 @@ void Arm::Update(void)
 
     mat4 motherTrX   = Matrix::createTranslationX(motherTrXOff);
     mat4 motherTrY   = Matrix::createTranslationY(mother->scale.y / 2.0);
-    mat4 motherTrMat = Matrix::multiply(motherTrY, motherTrX);
+    mat4 motherTrMat = motherTrY * motherTrX;
 
     // joint with mother
-    jointed = Matrix::multiply(mother->transform, Matrix::multiply(motherTrMat, rMat));
+    jointed = mother->transform * motherTrMat * rMat;
 
     // global model
-    model = Matrix::multiply(jointed, scaledAndRotated);
+    model = jointed * scaledAndRotated;
 };

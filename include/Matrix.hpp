@@ -5,36 +5,35 @@
 #include <ostream>
 
 typedef std::array<float, 16> mat4;
+
 std::ostream& operator <<(std::ostream& out, const mat4& v);
+mat4          operator *(const mat4& a, const mat4& b);
 
-
-class Matrix
+namespace Matrix
 {
-public:
-    // Genere une matrice de rotation 4x4 autour de l'axe Y
-    static std::array<float, 16> createRotationY(float angleDeg);
-    // Genere une matrice de rotation 4x4 autour de l'axe X
-    static std::array<float, 16> createRotationX(float angleDeg);
-    // Genere une matrice de rotation 4x4 autour de l'axe Z
-    static std::array<float, 16> createRotationZ(float angleDeg);
 
-    // Genere une matrice de translation 4x4 sur de l'axe X
-    static std::array<float, 16> createTranslationX(float x);
-    // Genere une matrice de translation 4x4 sur de l'axe Y
-    static std::array<float, 16> createTranslationY(float x);
-    // Genere une matrice de translation 4x4 sur de l'axe Z
-    static std::array<float, 16> createTranslationZ(float x);
+// multiplie deux matrice
+mat4 multiply(const mat4& a, const mat4& b);
 
-    // matrice de mise a l'echelle
-    static std::array<float, 16> createScale(float x, float y, float z);
+// Genere une matrice de rotation 4x4 autour de l'axe Y
+mat4 createRotationY(float angleDeg);
+// Genere une matrice de rotation 4x4 autour de l'axe X
+mat4 createRotationX(float angleDeg);
+// Genere une matrice de rotation 4x4 autour de l'axe Z
+mat4 createRotationZ(float angleDeg);
 
-    static std::array<float, 16> multiply(const std::array<float, 16> &a,
-        const std::array<float, 16> &b);
+// Genere une matrice de translation 4x4 sur de l'axe X
+mat4 createTranslationX(float x);
+// Genere une matrice de translation 4x4 sur de l'axe Y
+mat4 createTranslationY(float x);
+// Genere une matrice de translation 4x4 sur de l'axe Z
+mat4 createTranslationZ(float x);
 
-    static std::array<float, 16> createPerspective( float fovDegrees,
-                                                    float aspect,
-                                                    float nearPlane,
-                                                    float farPlane);
+// Genere matrice de mise a l'echelle
+mat4 createScale(float x, float y, float z);
+// Genere une matrice de perspective
+mat4 createPerspective(float fovDegrees, float aspect, float nearPlane, float farPlane);
+
 };
 
 #endif

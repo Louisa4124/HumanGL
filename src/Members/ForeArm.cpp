@@ -12,13 +12,13 @@ ForeArm::ForeArm(vec3 scv, vec4 clv, e_side side, const Object& mother) :
 {
     // transform is set by mother.transform
     scaleMat   = Matrix::createScale(scv.x, scv.y, scv.z);
-    localModel = Matrix::multiply(transform, scaleMat);
+    localModel = transform * scaleMat;
 };
 
 void ForeArm::Update(void)
 {
     // translation
-    mat4 trY = Matrix::createTranslationY(-scale.y / 2.0);
+    mat4 trY   = Matrix::createTranslationY(-scale.y / 2.0);
     mat4 trMat = trY;
 
     // rotation
@@ -33,19 +33,18 @@ void ForeArm::Update(void)
                       ? (-70.0f + (std::sin(glfwGetTime() * 10.0f + swangOff)) * -20.0f)
                       : -20.0f;
 
-    mat4 roX = Matrix::createRotationX(-20.0f);
+    mat4 roX   = Matrix::createRotationX(-20.0f);
     mat4 roX67 = Matrix::createRotationX(swang);
     mat4 roMat = (g_state_anim == SIX_SEVENNING) ? roX67 : roX;
 
     // local model
-    localModel =
-        Matrix::multiply(roMat, Matrix::multiply(trMat, scaleMat));
+    localModel = roMat * trMat * scaleMat;
 
     // joint with mother (elbow)
     mat4 motherTrMat = Matrix::createTranslationY(-mother->scale.y);
 
-    jointed = Matrix::multiply(mother->jointed, motherTrMat);
+    jointed = mother->jointed * motherTrMat;
 
     // model
-    model = Matrix::multiply(jointed, localModel);
+    model = jointed * localModel;
 };

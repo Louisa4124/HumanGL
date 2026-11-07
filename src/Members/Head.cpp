@@ -10,11 +10,11 @@ Head::~Head() {};
 
 Head::Head(vec3 scv, vec4 clv, const Object& mother) : Object(scv, clv, mother)
 {
-    float tY        = (mother.scale.y / 2) + (scv.y / 2.0f);
-    mat4  transform = Matrix::createTranslationY(tY);
+    float yVal = (mother.scale.y / 2) + (scv.y / 2.0f);
+    mat4  trY  = Matrix::createTranslationY(yVal);
 
     scaleMat   = Matrix::createScale(scv.x, scv.y, scv.z);
-    localModel = Matrix::multiply(transform, scaleMat);
+    localModel = trY * scaleMat;
 };
 
-void Head::Update(void) { model = Matrix::multiply(mother->transform, localModel); };
+void Head::Update(void) { model = mother->transform * localModel; };

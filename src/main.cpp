@@ -19,7 +19,7 @@ const float WIDTH  = 800.0;
 const float HEIGHT = 600.0;
 
 e_state g_state_anim = RUNNING;
-float   g_angleY      = 10.0;
+float   g_angleY     = 10.0;
 
 void draw(Shader& myShader, utils::Geometry& geo, mat4 mvp, vec4 color)
 {

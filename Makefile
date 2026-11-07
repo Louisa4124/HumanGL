@@ -8,6 +8,7 @@ OBJ_DIR     = .obj
 
 SRC         = $(wildcard $(SRC_DIR)/*.cpp) $(wildcard $(SRC_DIR)/*/*.cpp)
 OBJ         = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+CMD         = $(OBJ:%.o=%.o.json)
 
 LIBS        = -lglfw -lGL -lGLEW
 
@@ -19,11 +20,11 @@ $(NAME): $(OBJ)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) $(IFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(IFLAGS) -MJ $@.json -o $@ -c $<
 
 $(OBJ_DIR)/Members%.o: $(SRC_DIR)/Members%.cpp
 	@mkdir -p $(OBJ_DIR)/Members
-	$(CC) $(CFLAGS) $(IFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(IFLAGS) -MJ $@.json -o $@ -c $<
 
 clean:
 	rm -rf $(OBJ_DIR)
@@ -40,3 +41,6 @@ run: $(NAME)
 
 format:
 	clang-format -i $(SRC)
+
+db: $(OBJ)
+	sed -e '1s/^/[\'$$'\n''/' -e '$$s/,$$/\'$$'\n'']/' $(CMD) > compile_commands.json

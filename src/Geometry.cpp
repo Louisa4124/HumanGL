@@ -1,5 +1,4 @@
 #include "Geometry.hpp"
-
 #include <iostream>
 #include <vector>
 
