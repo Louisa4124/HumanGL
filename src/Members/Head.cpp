@@ -5,7 +5,6 @@
 
 extern e_state g_state_anim;
 
-Head::Head() {};
 Head::~Head() {};
 
 Head::Head(vec3 scv, vec4 clv, const Object& mother) : Object(scv, clv, mother)

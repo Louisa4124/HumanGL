@@ -58,16 +58,26 @@ int main(void)
     vec4 upLegColor{ 0.2, 0.4, 0.8, 1.0 };
     vec4 lowLegColor{ 0.1, 0.3, 0.7, 1.0 };
 
-    // element
-    Torso    torso(vec3{ 1.2, 2.0, 0.8 }, vec4{ 1.0, 0.5, 0.2, 1.0 });
-    Head     head(vec3{ 0.7, 0.7, 0.7 }, vec4{ 1.0, 0.8, 0.6, 1.0 }, torso);
-    Arm      arm1(armScale, armColor, LEFT, torso);
-    ForeArm  foreArm1(arm1.scale, foreArmColor, LEFT, arm1);
-    Arm      arm2(armScale, armColor, RIGHT, torso);
-    ForeArm  foreArm2(arm2.scale, foreArmColor, RIGHT, arm2);
+    // elements
+    // le torse
+    Torso torso(vec3{ 1.2, 2.0, 0.8 }, vec4{ 1.0, 0.5, 0.2, 1.0 });
+    // la tete : enfant du torse
+    Head head(vec3{ 0.7, 0.7, 0.7 }, vec4{ 1.0, 0.8, 0.6, 1.0 }, torso);
+    // le bras : enfant du torse
+    Arm arm1(armScale, armColor, LEFT, torso);
+    // l'avant-bras : enfant du bras
+    ForeArm foreArm1(arm1.scale, foreArmColor, LEFT, arm1);
+    // 2e bras : enfant du torse
+    Arm arm2(armScale, armColor, RIGHT, torso);
+    // 2e avant-bras : enfant du 2e bras
+    ForeArm foreArm2(arm2.scale, foreArmColor, RIGHT, arm2);
+    // 1ere jambe (haut de jambe) : enfant du torse
     UpperLeg upperLeg1(legScale, upLegColor, LEFT, torso);
+    // 1er bas de jambe : enfant du haut de jambe
     LowerLeg lowerLeg1(upperLeg1.scale, lowLegColor, LEFT, upperLeg1);
+    // 2e jambe (haut de jambe) : enfant du torse
     UpperLeg upperLeg2(legScale, upLegColor, RIGHT, torso);
+    // 2e bas de jambe : enfant du 2e haut de jambe
     LowerLeg lowerleg2(upperLeg2.scale, lowLegColor, LEFT, upperLeg2);
 
     while (!glfwWindowShouldClose(window))
@@ -103,43 +113,33 @@ int main(void)
             = Matrix::multiply(jumpTranslation, Matrix::multiply(modelRoY, modelScale));
 
         // elements
-        // le torse
         torso.Update(modelRoot);
         draw(myShader, baseCube, torso.MVP(pv), torso.color);
 
-        // la tete : enfant du torse
         head.Update();
         draw(myShader, baseCube, head.MVP(pv), head.color);
 
-        // le bras : enfant du torse
         arm1.Update();
         draw(myShader, baseCube, arm1.MVP(pv), arm1.color);
 
-        // l'avant-bras : enfant du bras
         foreArm1.Update();
         draw(myShader, baseCube, foreArm1.MVP(pv), foreArm1.color);
 
-        // 2e bras : enfant du torse
         arm2.Update();
         draw(myShader, baseCube, arm2.MVP(pv), arm2.color);
 
-        // 2e avant-bras : enfant du 2e bras
         foreArm2.Update();
         draw(myShader, baseCube, foreArm2.MVP(pv), foreArm2.color);
 
-        // 1ere jambe (haut de jambe) : enfant du torse
         upperLeg1.Update(jumpKneeBend);
         draw(myShader, baseCube, upperLeg1.MVP(pv), upperLeg1.color);
 
-        // 1er bas de jambe : enfant du haut de jambe
         lowerLeg1.Update(jumpKneeBend);
         draw(myShader, baseCube, lowerLeg1.MVP(pv), lowerLeg1.color);
 
-        // 2e jambe (haut de jambe) : enfant du torse
         upperLeg2.Update(jumpKneeBend);
         draw(myShader, baseCube, upperLeg2.MVP(pv), upperLeg2.color);
 
-        // 2e bas de jambe : enfant du 2e haut de jambe
         lowerleg2.Update(jumpKneeBend);
         draw(myShader, baseCube, lowerleg2.MVP(pv), lowerleg2.color);
 
